@@ -12,7 +12,7 @@ import { Footer } from "./components/Footer";
 
 function App() {
   useEffect(() => {
-    document.title = "Marcus' Portfolio";
+    document.title = "Marcus Ling — AI / Full-stack Engineer";
   }, []);
   return (
     <div className="App">

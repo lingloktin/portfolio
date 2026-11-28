@@ -16,6 +16,9 @@ export const Contact = () => {
 
   const sendEmail = (e) => {
     e.preventDefault();
+    if (!e.currentTarget.reportValidity()) {
+      return;
+    }
     setLoading(true);
 
     const formData = {
@@ -46,19 +49,29 @@ export const Contact = () => {
       })
       .finally(() => setLoading(false));
   };
-  const OutlinedTextField = ({ label, name, rows = 1, inputRef }) => (
+  const OutlinedTextField = ({
+    label,
+    name,
+    rows = 1,
+    inputRef,
+    type = "text",
+    required = false,
+  }) => (
     <TextField
       className="contact-text-field"
       label={label}
+      name={name}
+      type={type}
+      required={required}
       variant="outlined"
+      multiline={rows > 1}
+      rows={rows > 1 ? rows : undefined}
       InputProps={{
-        sx: { fontSize: "1.6rem" },
+        sx: { fontSize: "1.6rem", borderRadius: "1.6rem" },
       }}
       InputLabelProps={{
         sx: { fontSize: "1.6rem" },
       }}
-      multiline
-      rows={rows}
       inputRef={inputRef}
     />
   );
@@ -67,21 +80,10 @@ export const Contact = () => {
     <section className="contact" id="contact">
       <Container>
         <Row>
-          <Col size={12} sm={12} md={6}>
+          <Col size={12}>
             <div className="section-header-div">
-              <h2 className="section-header" id="skills">
-                Contact <span>Me!</span>
-                <span className="animate"></span>
-              </h2>
-            </div>
-          </Col>
-          <Col size={12} sm={0} md={6} className="hidden-when-mobile">
-            <div className="section-header-div">
-              <h2
-                className="section-header remount"
-                style={{ "--animation-seq": 6 }}
-              >
-                ... or leave me a <span>message!</span>
+              <h2 className="section-header">
+                Contact
                 <span className="animate"></span>
               </h2>
             </div>
@@ -102,6 +104,7 @@ export const Contact = () => {
                         href={method.link}
                         target="_blank"
                         rel="noopener noreferrer"
+                        aria-label={method.text}
                       >
                         <i className={method.icon}></i>
                       </a>
@@ -124,6 +127,8 @@ export const Contact = () => {
                 <OutlinedTextField
                   label="Email Address"
                   name="from_email"
+                  type="email"
+                  required
                   inputRef={fromEmailRef}
                 />
               </Row>
@@ -147,7 +152,7 @@ export const Contact = () => {
       </Container>
       <div className="gotop-icon-container">
         <div className="gotop-icon">
-          <a href="#home">
+          <a href="#home" aria-label="Back to top">
             <i className="bx bx-up-arrow-alt"></i>
           </a>
         </div>

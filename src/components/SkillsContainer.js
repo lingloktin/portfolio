@@ -7,7 +7,9 @@ const SkillsCard = ({ text, lines, iconUrl }) => {
 
   return (
     <div className="skills-item">
-      <img className="skills-icon" src={iconUrl} alt={text} />
+      <div className="skills-icon-wrap">
+        <img className="skills-icon" src={iconUrl} alt="" />
+      </div>
       <div className="skills-label">
         {labelLines.map((line) => (
           <span key={line} className="skills-label-line">{line}</span>

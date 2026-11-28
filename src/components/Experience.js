@@ -8,12 +8,12 @@ export const Experience = () => {
       <Container>
         <div className="section-header-div">
           <h2 className="section-header">
-            My <span>Journey</span>
+            Journey
             <span className="animate"></span>
           </h2>
         </div>
-        <Row>
-          <Col sm={12} md={6}>
+        <Row className="align-items-start">
+          <Col className="experience-slot-edu" sm={12} md={6}>
             <div className="experience-col experience-col-1">
               <div className="title-div">
                 <h3 className="title">
@@ -23,7 +23,7 @@ export const Experience = () => {
               <ExperienceCard data={EducationConst} />
             </div>
           </Col>
-          <Col sm={12} md={6}>
+          <Col className="experience-slot-work" sm={12} md={6}>
             <div className="experience-col experience-col-2">
               <div className="title-div">
                 <h3 className="title">

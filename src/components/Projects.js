@@ -16,7 +16,7 @@ export const Projects = () => {
       <Container>
         <div className="section-header-div">
           <h2 className="section-header">
-            My <span>Projects</span>
+            Projects
             <span className="animate"></span>
           </h2>
         </div>
