@@ -30,7 +30,7 @@ export const Skills = () => {
       <Container>
         <div className="section-header-div">
           <h2 className="section-header">
-            My <span>Skills</span>
+            Skills
             <span className="animate"></span>
           </h2>
         </div>

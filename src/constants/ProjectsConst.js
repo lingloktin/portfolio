@@ -7,7 +7,7 @@ const ProjectTypes = {
 };
 
 const tradingDeskDescription =
-  "Designed and shipped a personal AI trading desk for US stocks and ETFs. A daily Python pipeline and Claude Code slash-command workflows turn market data into pre-market briefings and a trade journal. AI agent bots (Grok Bot) automate daily routine tasks such as recurring analysis and portfolio monitoring. The React 19 dashboard is deployed to Cloudflare Pages with GitHub Actions.";
+  "Designed and shipped a personal AI trading desk for US stocks and ETFs. A Python pipeline and Claude Code slash-command workflows turn market data into pre-market briefings and a trade journal, with AI agent bots (Grok Bot) running scheduled analysis and portfolio monitoring. The React dashboard is deployed to Cloudflare Pages.";
 
 const ProjectsData = [
   {

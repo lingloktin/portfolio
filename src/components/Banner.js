@@ -50,7 +50,9 @@ export const Banner = () => {
               </h3>
             </div>
             <div className="banner-img-container show-mobile-only remount">
-              <img src={BannerImgHorizontal} alt="Banner Horizontal" />
+              <div className="banner-photo">
+                <img src={BannerImgHorizontal} alt="Marcus Ling" />
+              </div>
               <span className="animate"></span>
             </div>
             <p>
@@ -66,6 +68,13 @@ export const Banner = () => {
               <a href="#contact" className="btn">
                 Contact me
               </a>
+              <a
+                className="btn btn-ghost"
+                href={`${process.env.PUBLIC_URL}/Marcus_Ling_CV.pdf`}
+                download="Marcus_Ling_CV.pdf"
+              >
+                Download resume
+              </a>
               <span className="animate"></span>
             </div>
             <div className="social-icon-row">
@@ -79,6 +88,7 @@ export const Banner = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       title={method.text}
+                      aria-label={method.text}
                     >
                       <i className={method.icon}></i>
                     </a>
@@ -89,7 +99,9 @@ export const Banner = () => {
           </Col>
           <Col xs={12} md={5} xl={5}>
             <div className="banner-img-container no-show-mobile remount">
-              <img src={BannerImg} alt="Banner" />
+              <div className="banner-photo">
+                <img src={BannerImg} alt="Marcus Ling" />
+              </div>
               <span className="animate"></span>
             </div>
           </Col>
