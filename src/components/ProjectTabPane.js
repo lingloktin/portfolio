@@ -1,7 +1,7 @@
 import { Tab, Row, Col } from "react-bootstrap";
 import React, { useState } from 'react';
 
-const ProjectCard = ({ title, description, imgUrl, tech, hasGitLink, githubUrl, hasExternalLink, externalUrl }) => {
+const ProjectCard = ({ wide, title, description, summary, imgUrl, tech, hasGitLink, githubUrl, hasExternalLink, externalUrl }) => {
   const [isCoverVisible, setIsCoverVisible] = useState(false);
 
   const toggleCover = () => {
@@ -9,7 +9,7 @@ const ProjectCard = ({ title, description, imgUrl, tech, hasGitLink, githubUrl, 
   };
 
   return (
-    <Col className="proj-card-container" size={12} sm={12} md={6} lg={4}>
+    <Col className="proj-card-container" xs={12} sm={12} md={wide ? 8 : 6} lg={wide ? 6 : 4}>
       <div className='proj-card'>
         <div className={`proj-imgbx ${isCoverVisible ? '' : 'clickable'}`} onClick={isCoverVisible ? null : toggleCover}>
           <img src={imgUrl} alt="project" />
@@ -20,8 +20,9 @@ const ProjectCard = ({ title, description, imgUrl, tech, hasGitLink, githubUrl, 
         </div>
         <div className={`proj-card-cover ${isCoverVisible ? 'visible' : ''}`} >
           <button className="close-btn" onClick={toggleCover}><i class='bx bx-x-circle'></i></button>
-          <div className="proj-tech" >
+          <div className={`proj-tech ${summary ? "has-summary" : ""}`} >
             <h4>{title}</h4>
+            {summary ? <p className="proj-summary">{summary}</p> : null}
             {Object.entries(tech).map(([key, values], index) => (
               <p key={index}><span>{key}: </span>{values.join(", ")}</p>
             ))}
@@ -46,11 +47,13 @@ const ProjectCard = ({ title, description, imgUrl, tech, hasGitLink, githubUrl, 
 
 
 export const ProjectTabPane = ({ projects, eventKey }) => {
+  const single = projects.length === 1;
+
   return (
     <Tab.Pane eventKey={eventKey}>
-      <Row>
+      <Row className={single ? "justify-content-center" : undefined}>
         {projects.map((project, index) => (
-          <ProjectCard key={index} {...project} />
+          <ProjectCard key={index} wide={single} {...project} />
         ))}
       </Row>
     </Tab.Pane>

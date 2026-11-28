@@ -23,15 +23,15 @@ export const ExperienceCard = ({ data }) => {
               </div>
             </div>
             <div>
-              {Array.isArray(item.description) ? (
+              {Array.isArray(item.description) && item.description.length > 0 ? (
                 <ul>
                   {item.description.map((desc, idx) => (
                     <li key={idx}>{desc}</li>
                   ))}
                 </ul>
-              ) : (
+              ) : item.description ? (
                 <p>{item.description}</p>
-              )}
+              ) : null}
             </div>
           </div>
         </div>

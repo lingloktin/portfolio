@@ -45,7 +45,7 @@ export const Banner = () => {
                 ref={headerRef}
                 style={{ "--header-width": `${headerWidth}px` }}
               >
-                Software Engineer&nbsp;
+                AI / Full-stack Engineer&nbsp;
                 <span className="animate"></span>
               </h3>
             </div>
@@ -54,13 +54,12 @@ export const Banner = () => {
               <span className="animate"></span>
             </div>
             <p>
-              Accomplished Software Engineer skilled in full-stack development,
-              software engineering, smart contract development, and effective
-              database management. Proficiently utilizes modern technologies to
-              architect, develop, and implement innovative software solutions.
-              Committed to delivering excellence in software engineering and
-              holds a Bachelor of Engineering in Computer Science from The
-              University of Hong Kong.
+              AI / Full-stack Engineer with 4 years of experience. Builds
+              production LLM applications, agents and knowledge systems;
+              gathered requirements, designed, and independently delivered a
+              real-time online classroom system end-to-end. Pursuing Georgia
+              Tech's OMSCS (AI). Based in Hong Kong; open to on-site, hybrid,
+              or remote roles.
               <span className="animate"></span>
             </p>
             <div className="btn-box">
@@ -79,6 +78,7 @@ export const Banner = () => {
                       href={method.link}
                       target="_blank"
                       rel="noopener noreferrer"
+                      title={method.text}
                     >
                       <i className={method.icon}></i>
                     </a>

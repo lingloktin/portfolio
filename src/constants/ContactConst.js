@@ -23,4 +23,10 @@ export const ContactConst = [
     link: "https://github.com/lingloktin",
     inBanner: true,
   },
+  {
+    icon: "bx bx-line-chart",
+    text: "AI Trading Desk",
+    link: "https://trading-desk-llt.pages.dev",
+    inBanner: true,
+  },
 ];

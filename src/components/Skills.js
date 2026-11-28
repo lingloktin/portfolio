@@ -1,33 +1,28 @@
 import { Container, Row } from "react-bootstrap";
-import { TechArea } from "../constants/TechConst";
 import { SkillsContainer } from "./SkillsContainer";
 
 export const Skills = () => {
-  const skillsAreaMap = [
-    {
-      title: "Programming Language",
-      area: TechArea.LANGUAGE,
-    },
-    {
-      title: "Mobile App Development",
-      area: TechArea.MOBILE_APP,
-    },
-    {
-      title: "Frontend Development",
-      area: TechArea.FRONTEND,
-    },
-    {
-      title: "Backend Development",
-      area: TechArea.BACKEND,
-    },
-    {
-      title: "Smart Contract Development",
-      area: TechArea.SMART_CONTRACT,
-    },
-    {
-      title: "Database Management",
-      area: TechArea.DATABASE,
-    },
+  const rows = [
+    [
+      {
+        title: "Full-Stack Development",
+        keys: ["REACTJS", "NEXTJS", "NESTJS", "SQL_DATABASES", "REDIS"],
+      },
+      {
+        title: "AI",
+        keys: ["AUTOMATION", "DATA_PIPELINES", "RAG", "AGENTS"],
+      },
+    ],
+    [
+      {
+        title: "AI Tools",
+        keys: ["CURSOR", "CLAUDE_CODE", "GROK_BOT"],
+      },
+      {
+        title: "Cloud & DevOps",
+        keys: ["DOCKER", "GITHUB_ACTIONS", "AWS", "CLOUDFLARE"],
+      },
+    ],
   ];
 
   return (
@@ -40,36 +35,18 @@ export const Skills = () => {
           </h2>
         </div>
         <div className="skills-content-container">
-          <Row className="skills-row">
-          {skillsAreaMap.slice(0, 2).map((skill, index) => (
-              <SkillsContainer
-                key={index}
-                title={skill.title}
-                techArea={skill.area}
-                animationSeq={index + 2}
-              />
-            ))}
-          </Row>
-          <Row className="skills-row">
-          {skillsAreaMap.slice(2, 4).map((skill, index) => (
-              <SkillsContainer
-                key={index}
-                title={skill.title}
-                techArea={skill.area}
-                animationSeq={index + 4}
-              />
-            ))}
-          </Row>
-          <Row className="skills-row">
-          {skillsAreaMap.slice(4).map((skill, index) => (
-              <SkillsContainer
-                key={index}
-                title={skill.title}
-                techArea={skill.area}
-                animationSeq={index + 6}
-              />
-            ))}
-          </Row>
+          {rows.map((row, rowIndex) => (
+            <Row className="skills-row" key={row[0].title}>
+              {row.map((skill, index) => (
+                <SkillsContainer
+                  key={skill.title}
+                  title={skill.title}
+                  techKeys={skill.keys}
+                  animationSeq={rowIndex * 2 + index + 2}
+                />
+              ))}
+            </Row>
+          ))}
         </div>
       </Container>
     </section>

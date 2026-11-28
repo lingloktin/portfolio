@@ -3,6 +3,11 @@ import { ProjectTabPane } from "./ProjectTabPane";
 import { ProjectTypes, ProjectsData } from "../constants/ProjectsConst";
 
 export const Projects = () => {
+  const projectTabs = [
+    { type: ProjectTypes.SIDE_PROJECT, label: "Featured" },
+    { type: ProjectTypes.ACADEMIC_PROJECT, label: "Academic Projects" },
+  ].filter((tab) => ProjectsData.some((project) => project.type === tab.type));
+
   const getFilteredProjects = (type) =>
     ProjectsData.filter((project) => project.type === type);
 
@@ -18,43 +23,30 @@ export const Projects = () => {
         <Row className="section-content">
           <Tab.Container
             id="projects-tabs"
-            defaultActiveKey={ProjectTypes.SIDE_PROJECT}
+            defaultActiveKey={projectTabs[0].type}
           >
-            <div className="nav-pills-div">
-              <div className="nav-pills-container">
-                <Nav className="nav-pills">
-                  <Nav.Item>
-                    <Nav.Link eventKey={ProjectTypes.SIDE_PROJECT}>
-                      Side Hustle
-                    </Nav.Link>
-                  </Nav.Item>
-                  <Nav.Item>
-                    <Nav.Link eventKey={ProjectTypes.ACADEMIC_PROJECT}>
-                      Academic Projects
-                    </Nav.Link>
-                  </Nav.Item>
-                  <Nav.Item>
-                    <Nav.Link eventKey={ProjectTypes.COMPANY_PROJECT}>
-                      Company Projects
-                    </Nav.Link>
-                  </Nav.Item>
-                </Nav>
-                <span className="animate"></span>
+            {projectTabs.length > 1 ? (
+              <div className="nav-pills-div">
+                <div className="nav-pills-container">
+                  <Nav className="nav-pills">
+                    {projectTabs.map((tab) => (
+                      <Nav.Item key={tab.type}>
+                        <Nav.Link eventKey={tab.type}>{tab.label}</Nav.Link>
+                      </Nav.Item>
+                    ))}
+                  </Nav>
+                  <span className="animate"></span>
+                </div>
               </div>
-            </div>
+            ) : null}
             <Tab.Content>
-              <ProjectTabPane
-                projects={getFilteredProjects(ProjectTypes.SIDE_PROJECT)}
-                eventKey={ProjectTypes.SIDE_PROJECT}
-              />
-              <ProjectTabPane
-                projects={getFilteredProjects(ProjectTypes.ACADEMIC_PROJECT)}
-                eventKey={ProjectTypes.ACADEMIC_PROJECT}
-              />
-              <ProjectTabPane
-                projects={getFilteredProjects(ProjectTypes.COMPANY_PROJECT)}
-                eventKey={ProjectTypes.COMPANY_PROJECT}
-              />
+              {projectTabs.map((tab) => (
+                <ProjectTabPane
+                  key={tab.type}
+                  projects={getFilteredProjects(tab.type)}
+                  eventKey={tab.type}
+                />
+              ))}
               <span className="animate"></span>
             </Tab.Content>
           </Tab.Container>

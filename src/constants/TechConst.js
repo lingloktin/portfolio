@@ -2,25 +2,37 @@ import TechIconJavascript from "../assets/img/skills/javascript.png";
 import TechIconHtml from "../assets/img/skills/html.png";
 import TechIconCss from "../assets/img/skills/css.png";
 import TechIconReact from "../assets/img/skills/react.png";
-import TechIconBootstrap from "../assets/img/skills/bootstrap.png";
 import TechIconNode from "../assets/img/skills/node.png";
 import TechIconEthereum from "../assets/img/skills/ethereum.png";
 import TechIconWeb3 from "../assets/img/skills/web3.png";
-import TechIconNpm from "../assets/img/skills/npm.png";
 import TechIconGanache from "../assets/img/skills/ganache.png";
-import TechIconMetamask from "../assets/img/skills/metamask.png";
 import TechIconTruffle from "../assets/img/skills/truffle.png";
-import TechIconMongodb from "../assets/img/skills/mongodb.png";
-import TechIconMongoose from "../assets/img/skills/mongoose.png";
 import TechIconPostgres from "../assets/img/skills/postgres.png";
 import TechIconSql from "../assets/img/skills/sql.png";
 import TechIconSolidity from "../assets/img/skills/solidity.png";
 import TechIconExpress from "../assets/img/skills/express.png";
-import TechIconFlutter from "../assets/img/skills/flutter.png";
 import TechIconPython from "../assets/img/skills/python.png";
-import TechIconJava from "../assets/img/skills/java.png";
-import TechIconVb from "../assets/img/skills/vb.png";
 import TechIconDotnetCore from "../assets/img/skills/dotnetcore.png";
+import TechIconTypescript from "../assets/img/skills/typescript.svg";
+import TechIconCsharp from "../assets/img/skills/csharp.svg";
+import TechIconNext from "../assets/img/skills/nextjs.svg";
+import TechIconNest from "../assets/img/skills/nestjs.svg";
+import TechIconMysql from "../assets/img/skills/mysql.svg";
+import TechIconRedis from "../assets/img/skills/redis.svg";
+import TechIconDocker from "../assets/img/skills/docker.svg";
+import TechIconGithubActions from "../assets/img/skills/githubactions.svg";
+import TechIconAws from "../assets/img/skills/aws.svg";
+import TechIconCloudflare from "../assets/img/skills/cloudflare.svg";
+import TechIconSqlStack from "../assets/img/skills/sql.svg";
+import TechIconAutomation from "../assets/img/skills/automation.svg";
+import TechIconPipeline from "../assets/img/skills/pipeline.svg";
+import TechIconLlm from "../assets/img/skills/llm.svg";
+import TechIconRag from "../assets/img/skills/rag.svg";
+import TechIconAgents from "../assets/img/skills/agents.svg";
+import TechIconMemory from "../assets/img/skills/memory.svg";
+import TechIconCursor from "../assets/img/skills/cursor.svg";
+import TechIconClaude from "../assets/img/skills/claude.svg";
+import TechIconGrokBot from "../assets/img/skills/grokbot.png";
 
 const TechArea = {
   LANGUAGE: 0,
@@ -30,6 +42,8 @@ const TechArea = {
   SMART_CONTRACT: 4,
   MOBILE_APP: 5,
   GENERAL: 6,
+  PLATFORM: 7,
+  AI: 8,
 };
 
 const TechConst = {
@@ -43,24 +57,9 @@ const TechConst = {
     iconUrl: TechIconPython,
     area: TechArea.LANGUAGE,
   },
-  JAVA: {
-    text: "Java",
-    iconUrl: TechIconJava,
-    area: TechArea.LANGUAGE,
-  },
-  VB: {
-    text: "Visual Basic",
-    iconUrl: TechIconVb,
-    area: TechArea.LANGUAGE,
-  },
   REACT_NATIVE: {
     text: "React Native",
     iconUrl: TechIconReact,
-    area: TechArea.MOBILE_APP,
-  },
-  FLUTTER: {
-    text: "Flutter",
-    iconUrl: TechIconFlutter,
     area: TechArea.MOBILE_APP,
   },
   HTML: {
@@ -94,29 +93,14 @@ const TechConst = {
     iconUrl: TechIconWeb3,
     area: TechArea.GENERAL,
   },
-  NPM: {
-    text: "NPM",
-    iconUrl: TechIconNpm,
-    area: TechArea.GENERAL,
-  },
   GANACHE: {
     text: "Ganache",
     iconUrl: TechIconGanache,
     area: TechArea.SMART_CONTRACT,
   },
-  METAMASK: {
-    text: "MetaMask",
-    iconUrl: TechIconMetamask,
-    area: TechArea.SMART_CONTRACT,
-  },
   REACTJS: {
-    text: "React.js",
+    text: "React",
     iconUrl: TechIconReact,
-    area: TechArea.FRONTEND,
-  },
-  BOOTSTRAP: {
-    text: "Bootstrap",
-    iconUrl: TechIconBootstrap,
     area: TechArea.FRONTEND,
   },
   EXPRESS: {
@@ -134,30 +118,117 @@ const TechConst = {
     iconUrl: TechIconPostgres,
     area: TechArea.DATABASE,
   },
-  MONGODB: {
-    text: "MongoDB",
-    iconUrl: TechIconMongodb,
-    area: TechArea.DATABASE,
-  },
-  MONGOOSE: {
-    text: "Mongoose",
-    iconUrl: TechIconMongoose,
-    area: TechArea.GENERAL,
-  },
   TRUFFLE: {
     text: "Truffle",
     iconUrl: TechIconTruffle,
     area: TechArea.SMART_CONTRACT,
   },
-  ASP: {
-    text: "ASP.NET",
-    iconUrl: "",
-    area: TechArea.GENERAL,
-  },
   DOTNETCORE: {
-    text: ".NET Core",
+    text: "C# ASP.NET Core",
     iconUrl: TechIconDotnetCore,
     area: TechArea.BACKEND,
+  },
+  TYPESCRIPT: {
+    text: "TypeScript",
+    iconUrl: TechIconTypescript,
+    area: TechArea.LANGUAGE,
+  },
+  CSHARP: {
+    text: "C#",
+    iconUrl: TechIconCsharp,
+    area: TechArea.LANGUAGE,
+  },
+  NEXTJS: {
+    text: "Next.js",
+    iconUrl: TechIconNext,
+    area: TechArea.FRONTEND,
+  },
+  NESTJS: {
+    text: "NestJS",
+    iconUrl: TechIconNest,
+    area: TechArea.BACKEND,
+  },
+  MYSQL: {
+    text: "MySQL",
+    iconUrl: TechIconMysql,
+    area: TechArea.DATABASE,
+  },
+  REDIS: {
+    text: "Redis",
+    iconUrl: TechIconRedis,
+    area: TechArea.DATABASE,
+  },
+  DOCKER: {
+    text: "Docker",
+    iconUrl: TechIconDocker,
+    area: TechArea.PLATFORM,
+  },
+  GITHUB_ACTIONS: {
+    text: "GitHub Actions",
+    iconUrl: TechIconGithubActions,
+    area: TechArea.PLATFORM,
+  },
+  AWS: {
+    text: "AWS (EC2, RDS, S3)",
+    iconUrl: TechIconAws,
+    area: TechArea.PLATFORM,
+  },
+  CLOUDFLARE: {
+    text: "Cloudflare Pages",
+    iconUrl: TechIconCloudflare,
+    area: TechArea.PLATFORM,
+  },
+  LLM: {
+    text: "LLM integration",
+    iconUrl: TechIconLlm,
+    area: TechArea.AI,
+  },
+  RAG: {
+    text: "RAG",
+    iconUrl: TechIconRag,
+    area: TechArea.AI,
+  },
+  AGENTS: {
+    text: "Agents",
+    iconUrl: TechIconAgents,
+    area: TechArea.AI,
+  },
+  AUTOMATION: {
+    text: "Automation",
+    iconUrl: TechIconAutomation,
+    area: TechArea.AI,
+  },
+  DATA_PIPELINES: {
+    text: "Data pipelines",
+    lines: ["Data", "pipelines"],
+    iconUrl: TechIconPipeline,
+    area: TechArea.AI,
+  },
+  SQL_DATABASES: {
+    text: "PostgreSQL MySQL",
+    lines: ["PostgreSQL", "MySQL"],
+    iconUrl: TechIconSqlStack,
+    area: TechArea.DATABASE,
+  },
+  MEMORY: {
+    text: "Long-term memory",
+    iconUrl: TechIconMemory,
+    area: TechArea.AI,
+  },
+  CURSOR: {
+    text: "Cursor",
+    iconUrl: TechIconCursor,
+    area: TechArea.AI,
+  },
+  CLAUDE_CODE: {
+    text: "Claude Code",
+    iconUrl: TechIconClaude,
+    area: TechArea.AI,
+  },
+  GROK_BOT: {
+    text: "Grok Bot",
+    iconUrl: TechIconGrokBot,
+    area: TechArea.AI,
   },
 }
 
