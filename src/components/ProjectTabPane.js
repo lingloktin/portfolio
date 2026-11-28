@@ -1,5 +1,5 @@
 import { Tab, Row, Col } from "react-bootstrap";
-import React, { useLayoutEffect, useRef, useState } from "react";
+import React, { useState } from "react";
 
 const ProjectCard = ({
   wide,
@@ -14,37 +14,6 @@ const ProjectCard = ({
   externalUrl,
 }) => {
   const [isCoverVisible, setIsCoverVisible] = useState(false);
-  const [isMeasured, setIsMeasured] = useState(false);
-  const cardRef = useRef(null);
-  const faceRef = useRef(null);
-  const coverRef = useRef(null);
-
-  useLayoutEffect(() => {
-    const card = cardRef.current;
-    const face = faceRef.current;
-    const cover = coverRef.current;
-    if (!card || !face || !cover) return undefined;
-
-    const measure = () => {
-      const borderY =
-        parseFloat(getComputedStyle(card).borderTopWidth) +
-        parseFloat(getComputedStyle(card).borderBottomWidth);
-      const faceH = Math.ceil(face.getBoundingClientRect().height);
-      const coverH = Math.ceil(cover.getBoundingClientRect().height);
-      if (faceH < 1 || coverH < 1) return;
-      card.style.setProperty("--card-border-y", `${borderY}px`);
-      card.style.setProperty("--face-h", `${faceH}px`);
-      card.style.setProperty("--cover-h", `${coverH}px`);
-    };
-
-    card.classList.add("is-measured");
-    measure();
-    setIsMeasured(true);
-    const observer = new ResizeObserver(measure);
-    observer.observe(face);
-    observer.observe(cover);
-    return () => observer.disconnect();
-  }, []);
 
   const toggleCover = () => {
     setIsCoverVisible((open) => !open);
@@ -58,16 +27,9 @@ const ProjectCard = ({
       md={wide ? 8 : 6}
       lg={wide ? 6 : 4}
     >
-      <div
-        ref={cardRef}
-        className={`proj-card${isMeasured ? " is-measured" : ""}${
-          isCoverVisible ? " is-open" : ""
-        }`}
-      >
-        <div className="proj-track">
+      <div className={`proj-card${isCoverVisible ? " is-open" : ""}`}>
           <div
             className="proj-card-face"
-            ref={faceRef}
             inert={isCoverVisible ? "" : undefined}
           >
             <div
@@ -110,7 +72,6 @@ const ProjectCard = ({
           </div>
           <div
             className="proj-card-cover"
-            ref={coverRef}
             inert={isCoverVisible ? undefined : ""}
           >
             <button
@@ -154,7 +115,6 @@ const ProjectCard = ({
               ) : null}
             </div>
           </div>
-        </div>
       </div>
     </Col>
   );

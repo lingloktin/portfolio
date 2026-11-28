@@ -712,20 +712,10 @@ li {
   border: 0.2rem solid var(--main-color);
   display: block;
   overflow: hidden;
-  --card-border-y: 0.4rem;
 }
-.proj-card.is-measured {
-  height: calc(var(--face-h) + var(--card-border-y));
-  transition: height 0.5s ease-in-out;
-}
-.proj-card.is-measured.is-open {
-  height: calc(var(--cover-h) + var(--card-border-y));
-}
-.proj-track {
-  transition: transform 0.5s ease-in-out;
-}
-.proj-card.is-measured.is-open .proj-track {
-  transform: translateY(calc(var(--face-h) * -1));
+.proj-card-face {
+  position: relative;
+  transform: none;
 }
 .proj-card:not(.is-open) .proj-card-cover,
 .proj-card.is-open .proj-card-face {
@@ -828,23 +818,24 @@ li {
   background: var(--main-color);
   color: var(--bg-color);
 }
-.proj-card:not(.is-measured) .proj-card-cover {
+.proj-card-cover {
   position: absolute;
+  top: 0;
   left: 0;
   width: 100%;
-  top: 100%;
-  visibility: hidden;
-}
-.proj-card-cover {
-  position: relative;
-  width: 100%;
-  height: auto;
+  height: 100%;
+  z-index: 1;
   background-color: var(--second-bg-color);
   display: flex;
   flex-direction: column;
   justify-content: flex-start;
   align-items: stretch;
   font-size: 1.8rem;
+  transform: translateY(100%);
+  transition: transform 0.5s ease-in-out;
+}
+.proj-card.is-open .proj-card-cover {
+  transform: translateY(0);
 }
 .proj-tech {
   display: flex;
@@ -918,7 +909,7 @@ li {
 .proj-card-cover .proj-tech.has-summary {
   height: auto;
   min-height: 0;
-  flex: none;
+  flex: 1 1 auto;
   overflow: visible;
   justify-content: flex-start;
   align-items: flex-start;
@@ -941,7 +932,7 @@ li {
   min-height: 0;
   flex: none;
   padding: 1.2rem 1.6rem 2.4rem;
-  margin: 0;
+  margin-top: auto;
 }
 .proj-tech.has-summary h4,
 .proj-tech.has-summary p {
@@ -1261,8 +1252,7 @@ section.show-animate {
   section.show-animate {
     animation: none;
   }
-  .proj-card.is-measured,
-  .proj-track {
+  .proj-card-cover {
     transition: none;
   }
 }
