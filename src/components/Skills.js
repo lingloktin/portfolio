@@ -9,7 +9,7 @@ export const Skills = () => {
     },
     {
       title: "AI",
-      keys: ["AUTOMATION", "DATA_PIPELINES", "RAG", "AGENTS", "CURSOR", "CLAUDE_CODE"],
+      keys: ["AUTOMATION", "DATA_PIPELINES", "RAG", "AGENTS", "CURSOR", "CLAUDE_CODE", "GROK_BOT"],
     },
   ];
   const cloud = {

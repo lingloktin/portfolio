@@ -25,18 +25,20 @@ export const Projects = () => {
             id="projects-tabs"
             defaultActiveKey={projectTabs[0].type}
           >
-            <div className="nav-pills-div">
-              <div className="nav-pills-container">
-                <Nav className="nav-pills">
-                  {projectTabs.map((tab) => (
-                    <Nav.Item key={tab.type}>
-                      <Nav.Link eventKey={tab.type}>{tab.label}</Nav.Link>
-                    </Nav.Item>
-                  ))}
-                </Nav>
-                <span className="animate"></span>
+            {projectTabs.length > 1 ? (
+              <div className="nav-pills-div">
+                <div className="nav-pills-container">
+                  <Nav className="nav-pills">
+                    {projectTabs.map((tab) => (
+                      <Nav.Item key={tab.type}>
+                        <Nav.Link eventKey={tab.type}>{tab.label}</Nav.Link>
+                      </Nav.Item>
+                    ))}
+                  </Nav>
+                  <span className="animate"></span>
+                </div>
               </div>
-            </div>
+            ) : null}
             <Tab.Content>
               {projectTabs.map((tab) => (
                 <ProjectTabPane

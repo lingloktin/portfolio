@@ -1,7 +1,4 @@
-import ProjImgCRUD from "../assets/img/projects/project_crud.jpg";
-import ProjImgFypReactApp from "../assets/img/projects/project_fyp_reactapp.jpeg";
 import ProjImgTradingDesk from "../assets/img/projects/project_trading_desk.png";
-import { TechConst } from "./TechConst";
 
 const ProjectTypes = {
   SIDE_PROJECT: 1,
@@ -34,34 +31,6 @@ const ProjectsData = [
     hasExternalLink: true,
     externalUrl: "https://trading-desk-llt.pages.dev",
     type: ProjectTypes.SIDE_PROJECT,
-  },
-  {
-    title: "FYP Server",
-    description: "Design & Development",
-    imgUrl: ProjImgCRUD,
-    tech: {
-      "Smart Contract Development": [TechConst.ETHEREUM.text, TechConst.SOLIDITY.text, TechConst.TRUFFLE.text, TechConst.GANACHE.text],
-      "Backend Development": [TechConst.NODEJS.text, TechConst.EXPRESS.text, TechConst.WEB3JS.text],
-      "Database": [TechConst.POSTGRES.text]
-    },
-    hasGitLink: true,
-    githubUrl: "https://bitbucket.org/derek_szehoyin/fyp_server/src/main/",
-    hasExternalLink: false,
-    externalUrl: "",
-    type: ProjectTypes.ACADEMIC_PROJECT,
-  },
-  {
-    title: "FYP React App",
-    description: "Design & Development",
-    imgUrl: ProjImgFypReactApp,
-    tech: {
-      "Frontend Development": [TechConst.REACTJS.text, TechConst.HTML.text, TechConst.CSS.text, TechConst.JAVASCRIPT.text],
-    },
-    hasGitLink: true,
-    githubUrl: "https://bitbucket.org/derek_szehoyin/reactapp/src/master/",
-    hasExternalLink: false,
-    externalUrl: "",
-    type: ProjectTypes.ACADEMIC_PROJECT,
   },
 ];
 

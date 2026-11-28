@@ -32,6 +32,7 @@ import TechIconAgents from "../assets/img/skills/agents.svg";
 import TechIconMemory from "../assets/img/skills/memory.svg";
 import TechIconCursor from "../assets/img/skills/cursor.svg";
 import TechIconClaude from "../assets/img/skills/claude.svg";
+import TechIconGrokBot from "../assets/img/skills/grokbot.png";
 
 const TechArea = {
   LANGUAGE: 0,
@@ -222,6 +223,11 @@ const TechConst = {
   CLAUDE_CODE: {
     text: "Claude Code",
     iconUrl: TechIconClaude,
+    area: TechArea.AI,
+  },
+  GROK_BOT: {
+    text: "Grok Bot",
+    iconUrl: TechIconGrokBot,
     area: TechArea.AI,
   },
 }
