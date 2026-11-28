@@ -21,11 +21,11 @@ const ProjectCard = ({
 
   return (
     <Col
-      className={`proj-card-container${isCoverVisible ? " is-open" : ""}`}
+      className="proj-card-container"
       xs={12}
       sm={12}
-      md={isCoverVisible ? 12 : wide ? 8 : 6}
-      lg={isCoverVisible ? 10 : wide ? 6 : 4}
+      md={wide ? 8 : 6}
+      lg={wide ? 6 : 4}
     >
       <div className={`proj-card${isCoverVisible ? " is-open" : ""}`}>
         <div

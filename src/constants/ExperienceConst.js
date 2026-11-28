@@ -37,7 +37,11 @@ const EducationConst = [
         iconUrl: ExpIconGatech,
         title: "Georgia Institute of Technology",
         subtitle: "MSc Computer Science (AI / Interactive Intelligence), OMSCS",
-        description: []
+        description: [
+            "Specializing in Artificial Intelligence",
+            "Completed coursework in Machine Learning for Trading, Computer Networks, and Introduction to Information Security",
+            "Coursework covered Python financial time-series and trading models, computer networks and software-defined networking, and information security"
+        ]
     },
     {
         year: "2018 – 2023 · Hong Kong",
