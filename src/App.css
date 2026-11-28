@@ -898,26 +898,52 @@ li {
 .proj-link a:hover::before {
   width: 100%;
 }
+.proj-card.is-open {
+  overflow: visible;
+}
 .proj-card.is-open .proj-imgbx,
 .proj-card.is-open .proj-txtx {
   display: none;
 }
 .proj-card.is-open .proj-card-cover {
   position: relative;
+  top: auto;
+  left: auto;
   transform: none;
+  transition: none;
   height: auto;
+  min-height: 0;
+  justify-content: flex-start;
+  align-items: stretch;
 }
 .proj-card.is-open .proj-tech,
-.proj-tech.has-summary {
+.proj-card.is-open .proj-tech.has-summary {
   height: auto;
+  min-height: 0;
+  flex: none;
   overflow: visible;
   justify-content: flex-start;
-  gap: 0.6rem;
-  padding: 1.8rem 6.4rem 1rem 2rem;
+  align-items: flex-start;
+  gap: 0.8rem;
+  margin: 0;
+  padding: 1.4rem 5.6rem 0.8rem 1.6rem;
+  border-radius: 0;
+}
+.proj-card.is-open .proj-tech h4,
+.proj-card.is-open .proj-tech p {
+  flex: none;
+  margin: 0;
+}
+.proj-card.is-open .close-btn {
+  top: 1.2rem;
+  right: 1.2rem;
 }
 .proj-card.is-open .proj-link {
   height: auto;
-  padding: 1rem 0 1.4rem;
+  min-height: 0;
+  flex: none;
+  padding: 1.2rem 1.6rem 2.4rem;
+  margin: 0;
 }
 .proj-tech.has-summary h4,
 .proj-tech.has-summary p {
