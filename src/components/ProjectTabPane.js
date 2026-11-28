@@ -16,7 +16,7 @@ const ProjectCard = ({
   const [isCoverVisible, setIsCoverVisible] = useState(false);
 
   const toggleCover = () => {
-    setIsCoverVisible(!isCoverVisible);
+    setIsCoverVisible((open) => !open);
   };
 
   return (
@@ -28,85 +28,93 @@ const ProjectCard = ({
       lg={wide ? 6 : 4}
     >
       <div className={`proj-card${isCoverVisible ? " is-open" : ""}`}>
-        <div
-          className={`proj-imgbx ${isCoverVisible ? "" : "clickable"}`}
-          onClick={isCoverVisible ? null : toggleCover}
-        >
-          <img src={imgUrl} alt="" />
-        </div>
-        <div className="proj-txtx">
-          <h4
-            className={isCoverVisible ? "" : "clickable"}
-            onClick={isCoverVisible ? null : toggleCover}
+          <div
+            className="proj-card-face"
+            inert={isCoverVisible ? "" : undefined}
           >
-            {title}
-          </h4>
-          <p className="proj-tagline">{description}</p>
-          <div className="proj-face-links">
-            {hasExternalLink ? (
-              <a
-                className="proj-face-link"
-                href={externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
+            <div
+              className={`proj-imgbx ${isCoverVisible ? "" : "clickable"}`}
+              onClick={isCoverVisible ? undefined : toggleCover}
+            >
+              <img src={imgUrl} alt="" />
+            </div>
+            <div className="proj-txtx">
+              <h4
+                className={isCoverVisible ? "" : "clickable"}
+                onClick={isCoverVisible ? undefined : toggleCover}
               >
-                Live site
-              </a>
-            ) : null}
-            {hasGitLink ? (
-              <a
-                className="proj-face-link"
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                GitHub
-              </a>
-            ) : null}
+                {title}
+              </h4>
+              <p className="proj-tagline">{description}</p>
+              <div className="proj-face-links">
+                {hasExternalLink ? (
+                  <a
+                    className="proj-face-link"
+                    href={externalUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Live site
+                  </a>
+                ) : null}
+                {hasGitLink ? (
+                  <a
+                    className="proj-face-link"
+                    href={githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    GitHub
+                  </a>
+                ) : null}
+              </div>
+            </div>
           </div>
-        </div>
-        <div className={`proj-card-cover ${isCoverVisible ? "visible" : ""}`}>
-          <button
-            className="close-btn"
-            type="button"
-            onClick={toggleCover}
-            aria-label="Close project details"
+          <div
+            className="proj-card-cover"
+            inert={isCoverVisible ? undefined : ""}
           >
-            <i className="bx bx-x"></i>
-          </button>
-          <div className={`proj-tech ${summary ? "has-summary" : ""}`}>
-            <h4>{title}</h4>
-            {summary ? <p className="proj-summary">{summary}</p> : null}
-            {Object.entries(tech).map(([key, values], index) => (
-              <p key={index}>
-                <span>{key}: </span>
-                {values.join(", ")}
-              </p>
-            ))}
+            <button
+              className="close-btn"
+              type="button"
+              onClick={toggleCover}
+              aria-label="Close project details"
+            >
+              <i className="bx bx-x"></i>
+            </button>
+            <div className={`proj-tech ${summary ? "has-summary" : ""}`}>
+              <h4>{title}</h4>
+              {summary ? <p className="proj-summary">{summary}</p> : null}
+              {Object.entries(tech).map(([key, values], index) => (
+                <p key={index}>
+                  <span>{key}: </span>
+                  {values.join(", ")}
+                </p>
+              ))}
+            </div>
+            <div className="proj-link">
+              {hasGitLink ? (
+                <a
+                  href={githubUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${title} on GitHub`}
+                >
+                  <i className="bx bxl-github"></i>
+                </a>
+              ) : null}
+              {hasExternalLink ? (
+                <a
+                  href={externalUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label={`${title} live site`}
+                >
+                  <i className="bx bx-link-external"></i>
+                </a>
+              ) : null}
+            </div>
           </div>
-          <div className="proj-link">
-            {hasGitLink ? (
-              <a
-                href={githubUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${title} on GitHub`}
-              >
-                <i className="bx bxl-github"></i>
-              </a>
-            ) : null}
-            {hasExternalLink ? (
-              <a
-                href={externalUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${title} live site`}
-              >
-                <i className="bx bx-link-external"></i>
-              </a>
-            ) : null}
-          </div>
-        </div>
       </div>
     </Col>
   );
