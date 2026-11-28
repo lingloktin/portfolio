@@ -5,7 +5,7 @@ export const Footer = () => {
         <footer className="footer">
             <Row className="footer-text">
                 <p>
-                    Copyright &copy; 2024 by Marcus Ling | All Rights Reserved.
+                    Copyright &copy; 2026 by Marcus Ling | All Rights Reserved.
                 </p>
             </Row>
         </footer>

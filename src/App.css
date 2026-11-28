@@ -172,6 +172,7 @@ nav.navbar .bx-menu,
 .banner .text-animate {
   position: relative;
   width: fit-content;
+  max-width: 100%;
   --animation-style: ease-in-out;
 }
 .banner .text-animate h3 {
@@ -289,9 +290,10 @@ nav.navbar .bx-menu,
 }
 .banner .social-icon {
   position: absolute;
-  width: 145px;
+  width: fit-content;
   display: flex;
-  justify-content: space-between;
+  gap: 1.2rem;
+  justify-content: flex-start;
   bottom: 0;
   margin: 3rem 0;
   --animation-seq: 6;
@@ -398,7 +400,7 @@ nav.navbar .bx-menu,
   }
 
   .banner .social-icon {
-    width: 130px;
+    width: fit-content;
   }
 
   .banner-img-container {
@@ -427,7 +429,7 @@ nav.navbar .bx-menu,
     justify-content: center;
   }
   .banner .social-icon {
-    width: 147px;
+    width: fit-content;
     --animation-seq: 7;
   }
   .social-icon a {
@@ -552,6 +554,8 @@ nav.navbar .bx-menu,
 .experience-titles-div {
   display: flex;
   flex-direction: column;
+  flex: 1;
+  min-width: 0;
 }
 .experience-content .content h3 {
   font-size: 2.5rem;
@@ -650,7 +654,7 @@ li {
 }
 .nav-link#projects-tabs-tab-2 {
   border-left: 1px solid var(--white-transpant);
-  border-right: 1px solid var(--white-transpant);
+  border-radius: 0 15px 15px 0;
 }
 .nav-link#projects-tabs-tab-3 {
   border-radius: 0 15px 15px 0;
@@ -730,6 +734,8 @@ li {
   font-weight: 400;
   font-size: 1.5rem;
   letter-spacing: 0.8px;
+  line-height: 1.35;
+  padding: 0 1.6rem;
 }
 .proj-card-cover {
   position: absolute;
@@ -818,6 +824,20 @@ li {
 .proj-link a:hover::before {
   width: 100%;
 }
+.proj-tech.has-summary {
+  justify-content: flex-start;
+  overflow-y: auto;
+  gap: 0.6rem;
+  padding: 3.2rem 2rem 1.6rem;
+}
+.proj-tech.has-summary h4,
+.proj-tech.has-summary p {
+  flex: 0 0 auto;
+}
+.proj-summary {
+  font-size: 1.45rem;
+  line-height: 1.45;
+}
 @media (max-width: 575px) {
   .projects .nav.nav-pills .nav-link {
     font-size: 1.8rem;
@@ -877,7 +897,10 @@ li {
   letter-spacing: 0.8px;
   line-height: 1.1em;
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 1.6rem 0.8rem;
 }
 .skills .skills-item {
   display: flex;
@@ -885,6 +908,9 @@ li {
   align-items: center;
   gap: 1rem;
   padding-bottom: 1rem;
+  flex: 1 1 9rem;
+  max-width: 14rem;
+  min-width: 8rem;
 }
 .skills .skills-icon {
   width: 8rem;
@@ -892,10 +918,9 @@ li {
 .skills .skills-label {
   font-size: 1.8rem;
   width: 100%;
-  display: inline-flex;
-  align-content: center;
-  align-items: baseline;
-  justify-content: center;
+  display: block;
+  text-align: center;
+  line-height: 1.25;
 }
 @media (max-width: 991px) {
   .skills .skills-box {

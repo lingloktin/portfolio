@@ -1,7 +1,7 @@
 import { Tab, Row, Col } from "react-bootstrap";
 import React, { useState } from 'react';
 
-const ProjectCard = ({ title, description, imgUrl, tech, hasGitLink, githubUrl, hasExternalLink, externalUrl }) => {
+const ProjectCard = ({ title, description, summary, imgUrl, tech, hasGitLink, githubUrl, hasExternalLink, externalUrl }) => {
   const [isCoverVisible, setIsCoverVisible] = useState(false);
 
   const toggleCover = () => {
@@ -20,8 +20,9 @@ const ProjectCard = ({ title, description, imgUrl, tech, hasGitLink, githubUrl, 
         </div>
         <div className={`proj-card-cover ${isCoverVisible ? 'visible' : ''}`} >
           <button className="close-btn" onClick={toggleCover}><i class='bx bx-x-circle'></i></button>
-          <div className="proj-tech" >
+          <div className={`proj-tech ${summary ? "has-summary" : ""}`} >
             <h4>{title}</h4>
+            {summary ? <p className="proj-summary">{summary}</p> : null}
             {Object.entries(tech).map(([key, values], index) => (
               <p key={index}><span>{key}: </span>{values.join(", ")}</p>
             ))}

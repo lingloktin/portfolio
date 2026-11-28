@@ -1,32 +1,31 @@
 import { Container, Row } from "react-bootstrap";
-import { TechArea } from "../constants/TechConst";
 import { SkillsContainer } from "./SkillsContainer";
 
 export const Skills = () => {
   const skillsAreaMap = [
     {
       title: "Programming Language",
-      area: TechArea.LANGUAGE,
+      keys: ["TYPESCRIPT", "PYTHON", "JAVASCRIPT", "CSHARP"],
     },
     {
-      title: "Mobile App Development",
-      area: TechArea.MOBILE_APP,
+      title: "AI",
+      keys: ["LLM", "RAG", "AGENTS", "MEMORY", "CURSOR", "CLAUDE_CODE"],
     },
     {
-      title: "Frontend Development",
-      area: TechArea.FRONTEND,
+      title: "Frontend & Mobile",
+      keys: ["REACTJS", "NEXTJS", "REACT_NATIVE"],
     },
     {
       title: "Backend Development",
-      area: TechArea.BACKEND,
-    },
-    {
-      title: "Smart Contract Development",
-      area: TechArea.SMART_CONTRACT,
+      keys: ["NESTJS", "NODEJS", "DOTNETCORE"],
     },
     {
       title: "Database Management",
-      area: TechArea.DATABASE,
+      keys: ["SQL", "MYSQL", "POSTGRES", "REDIS"],
+    },
+    {
+      title: "Cloud & DevOps",
+      keys: ["DOCKER", "GITHUB_ACTIONS", "AWS", "CLOUDFLARE"],
     },
   ];
 
@@ -43,9 +42,9 @@ export const Skills = () => {
           <Row className="skills-row">
           {skillsAreaMap.slice(0, 2).map((skill, index) => (
               <SkillsContainer
-                key={index}
+                key={skill.title}
                 title={skill.title}
-                techArea={skill.area}
+                techKeys={skill.keys}
                 animationSeq={index + 2}
               />
             ))}
@@ -53,9 +52,9 @@ export const Skills = () => {
           <Row className="skills-row">
           {skillsAreaMap.slice(2, 4).map((skill, index) => (
               <SkillsContainer
-                key={index}
+                key={skill.title}
                 title={skill.title}
-                techArea={skill.area}
+                techKeys={skill.keys}
                 animationSeq={index + 4}
               />
             ))}
@@ -63,9 +62,9 @@ export const Skills = () => {
           <Row className="skills-row">
           {skillsAreaMap.slice(4).map((skill, index) => (
               <SkillsContainer
-                key={index}
+                key={skill.title}
                 title={skill.title}
-                techArea={skill.area}
+                techKeys={skill.keys}
                 animationSeq={index + 6}
               />
             ))}

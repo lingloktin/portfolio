@@ -1,9 +1,6 @@
-import ProjImgEthToDo from "../assets/img/projects/project_eth_to_do.jpg";
 import ProjImgCRUD from "../assets/img/projects/project_crud.jpg";
-import ProjImgPortfolio from "../assets/img/projects/project_portfolio.jpeg";
-import ProjImgSTH from "../assets/img/projects/project_sth.jpeg";
 import ProjImgFypReactApp from "../assets/img/projects/project_fyp_reactapp.jpeg";
-import ProjImgDoctorPortal from "../assets/img/projects/project_doctor_portal.jpg";
+import ProjImgTradingDesk from "../assets/img/projects/project_trading_desk.png";
 import { TechConst } from "./TechConst";
 
 const ProjectTypes = {
@@ -12,48 +9,30 @@ const ProjectTypes = {
   COMPANY_PROJECT: 3,
 };
 
+const tradingDeskDescription =
+  "Designed and shipped a personal AI trading desk for US stocks and ETFs. A daily Python pipeline and Claude Code slash-command workflows turn market data into pre-market briefings and a trade journal. AI agent bots (Grok Bot) automate daily routine tasks such as recurring analysis and portfolio monitoring. The React 19 dashboard is deployed to Cloudflare Pages with GitHub Actions.";
 
 const ProjectsData = [
   {
-    title: "Personal Portfolio",
-    description: "Utilizing ReactBootstrap",
-    imgUrl: ProjImgPortfolio,
+    title: "AI Trading Desk",
+    description:
+      "Designed and shipped a personal AI trading desk for US stocks and ETFs.",
+    summary: tradingDeskDescription,
+    imgUrl: ProjImgTradingDesk,
     tech: {
-      "Frontend Development": [TechConst.REACTJS.text, TechConst.BOOTSTRAP.text, TechConst.HTML.text, TechConst.CSS.text],
+      Skills: [
+        "Python",
+        "React",
+        "TypeScript",
+        "GitHub Actions",
+        "Cloudflare",
+        "Grok Bot",
+      ],
     },
-    hasGitLink: true,
-    githubUrl: "https://github.com/lingloktin/portfolio",
-    hasExternalLink: false,
-    externalUrl: "",
-    type: ProjectTypes.SIDE_PROJECT,
-  },
-  {
-    title: "BlockChain To-Do List",
-    description: "Learning Blockchain",
-    imgUrl: ProjImgEthToDo,
-    tech: {
-      "Smart Contract Development": [TechConst.ETHEREUM.text, TechConst.SOLIDITY.text, TechConst.TRUFFLE.text, TechConst.GANACHE.text],
-      "Frontend Development": [TechConst.HTML.text, TechConst.CSS.text, TechConst.JAVASCRIPT.text],
-      "Backend Development": [TechConst.NODEJS.text],
-    },
-    hasGitLink: true,
-    githubUrl: "https://github.com/lingloktin/eth-todo-list",
-    hasExternalLink: false,
-    externalUrl: "",
-    type: ProjectTypes.SIDE_PROJECT,
-  },
-  {
-    title: "Simple CRUD API",
-    description: "Learning MongoDB and ExpressJS",
-    imgUrl: ProjImgCRUD,
-    tech: {
-      "Backend Development": [TechConst.NODEJS.text, TechConst.EXPRESS.text, TechConst.MONGOOSE.text],
-      "Database": [TechConst.MONGODB.text]
-    },
-    hasGitLink: true,
-    githubUrl: "https://github.com/lingloktin/simple-crud",
-    hasExternalLink: false,
-    externalUrl: "",
+    hasGitLink: false,
+    githubUrl: "",
+    hasExternalLink: true,
+    externalUrl: "https://trading-desk-llt.pages.dev",
     type: ProjectTypes.SIDE_PROJECT,
   },
   {
@@ -83,34 +62,6 @@ const ProjectsData = [
     hasExternalLink: false,
     externalUrl: "",
     type: ProjectTypes.ACADEMIC_PROJECT,
-  },
-  {
-    title: "Doctor Portal",
-    description: "Maintenance & Development",
-    imgUrl: ProjImgDoctorPortal,
-    tech: {
-      "Web App Development": [TechConst.REACTJS.text],
-      "Mobile App Development": [TechConst.REACT_NATIVE.text],
-      "Backend Development": [TechConst.DOTNETCORE.text],
-    },
-    hasGitLink: false,
-    githubUrl: "",
-    hasExternalLink: false,
-    externalUrl: "",
-    type: ProjectTypes.COMPANY_PROJECT,
-  },
-  {
-    title: "STH Website",
-    description: "Maintenance & Development",
-    imgUrl: ProjImgSTH,
-    tech: {
-      "Frontend Development": [TechConst.ASP.text],
-    },
-    hasGitLink: false,
-    githubUrl: "",
-    hasExternalLink: true,
-    externalUrl: "https://www.sth.org.hk/index.asp?lang_code=en",
-    type: ProjectTypes.COMPANY_PROJECT,
   },
 ];
 
