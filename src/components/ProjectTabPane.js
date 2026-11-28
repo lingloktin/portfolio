@@ -1,7 +1,7 @@
 import { Tab, Row, Col } from "react-bootstrap";
 import React, { useState } from 'react';
 
-const ProjectCard = ({ title, description, summary, imgUrl, tech, hasGitLink, githubUrl, hasExternalLink, externalUrl }) => {
+const ProjectCard = ({ wide, title, description, summary, imgUrl, tech, hasGitLink, githubUrl, hasExternalLink, externalUrl }) => {
   const [isCoverVisible, setIsCoverVisible] = useState(false);
 
   const toggleCover = () => {
@@ -9,7 +9,7 @@ const ProjectCard = ({ title, description, summary, imgUrl, tech, hasGitLink, gi
   };
 
   return (
-    <Col className="proj-card-container" size={12} sm={12} md={6} lg={4}>
+    <Col className="proj-card-container" xs={12} sm={12} md={wide ? 8 : 6} lg={wide ? 6 : 4}>
       <div className='proj-card'>
         <div className={`proj-imgbx ${isCoverVisible ? '' : 'clickable'}`} onClick={isCoverVisible ? null : toggleCover}>
           <img src={imgUrl} alt="project" />
@@ -47,11 +47,13 @@ const ProjectCard = ({ title, description, summary, imgUrl, tech, hasGitLink, gi
 
 
 export const ProjectTabPane = ({ projects, eventKey }) => {
+  const single = projects.length === 1;
+
   return (
     <Tab.Pane eventKey={eventKey}>
-      <Row>
+      <Row className={single ? "justify-content-center" : undefined}>
         {projects.map((project, index) => (
-          <ProjectCard key={index} {...project} />
+          <ProjectCard key={index} wide={single} {...project} />
         ))}
       </Row>
     </Tab.Pane>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Data pipelines">
+  <path d="M6 20h40l22 44-22 44H6z" fill="#8B6B2E"/>
+  <path d="M40 20h40l22 44-22 44H40l22-44z" fill="#C49A3C"/>
+  <path d="M74 20h26l22 44-22 44H74l22-44z" fill="#F5C15C"/>
+  <circle cx="32" cy="64" r="7.5" fill="#F8E3A8"/>
+  <circle cx="66" cy="64" r="7.5" fill="#FFF6D8"/>
+  <circle cx="96" cy="64" r="7.5" fill="#FFFFFF"/>
+</svg>

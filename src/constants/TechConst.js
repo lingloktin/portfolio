@@ -23,6 +23,9 @@ import TechIconDocker from "../assets/img/skills/docker.svg";
 import TechIconGithubActions from "../assets/img/skills/githubactions.svg";
 import TechIconAws from "../assets/img/skills/aws.svg";
 import TechIconCloudflare from "../assets/img/skills/cloudflare.svg";
+import TechIconSqlStack from "../assets/img/skills/sql.svg";
+import TechIconAutomation from "../assets/img/skills/automation.svg";
+import TechIconPipeline from "../assets/img/skills/pipeline.svg";
 import TechIconLlm from "../assets/img/skills/llm.svg";
 import TechIconRag from "../assets/img/skills/rag.svg";
 import TechIconAgents from "../assets/img/skills/agents.svg";
@@ -185,9 +188,26 @@ const TechConst = {
     area: TechArea.AI,
   },
   AGENTS: {
-    text: "Agents / function calling",
+    text: "Agents",
     iconUrl: TechIconAgents,
     area: TechArea.AI,
+  },
+  AUTOMATION: {
+    text: "Automation",
+    iconUrl: TechIconAutomation,
+    area: TechArea.AI,
+  },
+  DATA_PIPELINES: {
+    text: "Data pipelines",
+    lines: ["Data", "pipelines"],
+    iconUrl: TechIconPipeline,
+    area: TechArea.AI,
+  },
+  SQL_DATABASES: {
+    text: "PostgreSQL MySQL",
+    lines: ["PostgreSQL", "MySQL"],
+    iconUrl: TechIconSqlStack,
+    area: TechArea.DATABASE,
   },
   MEMORY: {
     text: "Long-term memory",

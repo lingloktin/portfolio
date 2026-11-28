@@ -869,6 +869,13 @@ li {
   display: flex;
   flex-direction: row;
 }
+.skills .skills-row-center {
+  justify-content: center;
+}
+.skills .skills-row-center .skills-box {
+  flex: 0 1 calc(50% - 3rem);
+  max-width: calc(50% - 3rem);
+}
 .skills .skills-box {
   position: relative;
   flex: 1;
@@ -922,9 +929,14 @@ li {
   text-align: center;
   line-height: 1.25;
 }
+.skills .skills-label-line {
+  display: block;
+}
 @media (max-width: 991px) {
-  .skills .skills-box {
+  .skills .skills-box,
+  .skills .skills-row-center .skills-box {
     flex: unset;
+    max-width: 100%;
   }
 }
 @media (max-width: 575px) {

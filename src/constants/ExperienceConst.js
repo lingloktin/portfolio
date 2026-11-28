@@ -1,5 +1,4 @@
 import ExpIconHku from "../assets/img/experience/hku.png";
-import ExpIconSttss from "../assets/img/experience/sttss.png";
 import ExpIconSth from "../assets/img/experience/sth.png";
 import ExpIconZense from "../assets/img/experience/zense.png";
 import ExpIconGatech from "../assets/img/experience/gatech.png";
@@ -51,14 +50,6 @@ const EducationConst = [
             "Designed smart contracts on the Polygon network to tokenize certifications and employment records, ensuring authenticity and tamper-proof verification",
             "Built a full-stack application with React.js for the frontend and Node.js/Express.js for the backend, integrating with a PostgreSQL database"
         ]
-    },
-    {
-        year: "2012 – 2018",
-        shortName: "sttss",
-        iconUrl: ExpIconSttss,
-        title: "Shatin Tsung Tsin Secondary School",
-        subtitle: "Secondary Education",
-        description: []
     }
 ];
 

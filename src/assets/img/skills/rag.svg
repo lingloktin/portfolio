@@ -1,4 +1,25 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img">
-  <circle cx="32" cy="32" r="30" fill="none" stroke="#00abf0" stroke-width="3"/>
-  <text x="32" y="38" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" fill="#00abf0">RAG</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="RAG">
+  <!-- back page -->
+  <rect x="16" y="18" width="64" height="80" rx="8" fill="#8FE7C3"/>
+  <!-- front document -->
+  <rect x="22" y="26" width="64" height="80" rx="8" fill="#F3FFFB"/>
+  <!-- folded corner -->
+  <path d="M70 26v16c0 3.3 2.7 6 6 6h16L70 26z" fill="#8FE7C3"/>
+  <path d="M70 26l22 22" fill="none" stroke="#1FA97A" stroke-width="1.5" opacity="0.35"/>
+  <!-- text lines -->
+  <rect x="32" y="58" width="36" height="6" rx="3" fill="#1FA97A"/>
+  <rect x="32" y="70" width="28" height="6" rx="3" fill="#1FA97A"/>
+  <rect x="32" y="82" width="32" height="6" rx="3" fill="#1FA97A"/>
+  <!-- magnifier with see-through lens -->
+  <defs>
+    <mask id="lens">
+      <rect width="128" height="128" fill="white"/>
+      <circle cx="86" cy="80" r="13" fill="black"/>
+    </mask>
+  </defs>
+  <circle cx="86" cy="80" r="22" fill="#00C48A" mask="url(#lens)"/>
+  <circle cx="86" cy="80" r="13" fill="none" stroke="#F3FFFB" stroke-width="3"/>
+  <!-- handle -->
+  <line x1="100" y1="96" x2="116" y2="116" stroke="#046C4E" stroke-width="11" stroke-linecap="round"/>
+  <line x1="100" y1="96" x2="116" y2="116" stroke="#E7FFF6" stroke-width="6" stroke-linecap="round"/>
 </svg>
